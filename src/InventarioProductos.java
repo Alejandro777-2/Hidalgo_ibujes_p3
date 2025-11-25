@@ -36,26 +36,36 @@ public class InventarioProductos {
             }
         }
     }
-    public boolean editar(int id, Producto producto){
-        int i=0;
-        int s=tienda.size()-1;
-        int c;
-        while(i<=s){
-            c=(i+s)/2;
-            if(id==tienda.get(c).getId()){
-                tienda.set(c,producto);
-
+    public boolean editar(int id, int cantidad, String nombre, String categoria){
+        for (Producto p: tienda){
+            if (p.getId() == id) {
+                p.setCantidad(cantidad);
+                p.setNombre(nombre);
+                p.setCategoria(categoria);
                 return true;
-            }else if(id<tienda.get(c).getId()){
-                s=c-1;
-            }else{
-                i=c+1;
             }
         }
         return false;
     }
 
+
+    public Producto buscar(){
+        Producto aux;
+        for(int i = 0; i< tienda.size()-1;i++ ){
+            for(int j = i+1; j< tienda.size();j++ ){
+                if(tienda.get(i).getCantidad()< tienda.get(j).getCantidad()){
+                    aux = tienda.get(i);
+                    tienda.set(i,tienda.get(j));
+                    tienda.set(j,aux);
+
+                }
+            }
+        }
+        return tienda.get(0);
+    }
+
     public void ordenarCantdad(String categoria){
+
         Producto aux;
         for(int i = 0; i< tienda.size()-1;i++ ){
             for(int j = i+1; j< tienda.size();j++ ){
@@ -74,7 +84,11 @@ public class InventarioProductos {
         }
     }
     public void agregar ( Producto p ){
-        tienda.add(p);
+        for(Producto p1 : tienda){
+            if(p1.getId() != p.getId()){
+                tienda.add(p);
+            }
+        }
     }
 
     public List<Producto> getTienda() {

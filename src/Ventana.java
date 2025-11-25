@@ -36,15 +36,16 @@ public class Ventana {
         lstListar.setModel(dlm);
     }
     public void llenarjlistOrdenada(){
-        DefaultListModel<Producto> dlm = new DefaultListModel<>();
+        DefaultListModel<Producto> z = new DefaultListModel<>();
         for(Producto m : inventario.getTiendaOrdenada()){
-            dlm.addElement(m);
+            z.addElement(m);
 
         }
-        lstListar.setModel(dlm);
+        lstListar.setModel(z);
     }
 
     public Ventana() {
+        llenarjlist();
         btnGuardar.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -70,16 +71,16 @@ public class Ventana {
                 String categoria = cbocategoria.getSelectedItem().toString();
                 int cantidad = Integer.parseInt(txtcantidad.getText());
                 Producto p = new Producto(id, categoria, nombre , cantidad);
-                inventario.editar(id,p);
+                inventario.editar(id,cantidad, nombre, categoria);
                 llenarjlist();
             }
         });
         btnOrdenarMM.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-               String categoria = cboListar.getSelectedItem().toString();
+                String categoria = cboListar.getSelectedItem().toString();
                 inventario.ordenarCantdad(categoria);
-             llenarjlistOrdenada();
+                llenarjlistOrdenada();
 
             }
         });
@@ -93,14 +94,15 @@ public class Ventana {
         btnBuscarporStock.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-
+                inventario.buscar();
+                DefaultListModel<Producto> a = new DefaultListModel<Producto>();
+                a.addElement(inventario.buscar());
+                lstListar.setModel(a);
             }
         });
     }
 
-    private void createUIComponents() {
-        // TODO: place custom component creation code here
-    }
+
 //Escriba los nombres de los Autores
     //Autor1: Apellido Nombre
     //Autor2: Apellido Nombre
